@@ -24,3 +24,14 @@ conda config --set auto_activate_base false base 환경 자동 활성화 방지
 cd backend
 conda init powershell
 & " -->
+
+# 깃 셋팅
+
+git fetch origin
+git pull origin main
+
+# 깃 허브 푸시 명령어
+
+git add .
+git commit -m "업데이트"
+git push
