@@ -9,3 +9,8 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 
 가상환경 실행 해제
 deactivate
+
+---
+
+[Frontend]
+npm run dev
