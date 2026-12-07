@@ -22,15 +22,18 @@ function HomePage() {
         <div className="flex min-h-svh flex-col">
             <main className="mx-auto flex w-full max-w-[110rem] flex-1 flex-col gap-5 px-4 py-8 md:pr-[6%] md:pl-[12%]">
                 <header className="grid grid-cols-2 items-center gap-3 md:grid-cols-[29fr_42fr_29fr] md:gap-0">
+                    {/* 로고 */}
                     <a
                         href="#/"
                         aria-label="SHOMNU 홈"
-                        className="inline-flex min-h-11 items-center gap-3 justify-self-start rounded-lg px-1 hover:bg-muted"
+                        className="order-1 inline-flex min-h-11 items-center gap-3 justify-self-start rounded-lg px-1 hover:bg-muted"
                     >
                         <House aria-hidden="true" className="size-7 shrink-0" />
                         <span>SHOMNU</span>
                     </a>
-                    <label className="relative col-span-2 row-start-2 min-w-0 md:col-span-1 md:row-start-1">
+
+                    {/* 검색 */}
+                    <label className="order-3 relative col-span-2 min-w-0 md:order-2 md:col-span-1">
                         <Search aria-hidden="true" className="absolute top-1/2 left-3 size-5 -translate-y-1/2" />
                         <input
                             type="search"
@@ -39,7 +42,9 @@ function HomePage() {
                             className="h-11 w-full rounded-2xl border-2 border-foreground pr-3 pl-10"
                         />
                     </label>
-                    <div className="col-start-2 row-start-1 flex items-center gap-3 justify-self-end md:col-start-3 md:mr-2 md:gap-5">
+
+                    {/* 로그인 */}
+                    <div className="order-2 flex items-center gap-3 justify-self-end md:order-3 md:mr-2 md:gap-5">
                         <User aria-hidden="true" className="size-7 shrink-0" />
                         <a
                             href="#/login"
