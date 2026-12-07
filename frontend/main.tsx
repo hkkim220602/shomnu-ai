@@ -36,7 +36,7 @@ function HomePage({ session, onLogout }: HomePageProps) {
                 <header className="grid grid-cols-2 items-center gap-3 md:grid-cols-[29fr_42fr_29fr] md:gap-0">
                     {/* 로고 */}
                     <a
-                        href="#/"
+                        href="/"
                         aria-label="SHOMNU 홈"
                         className="order-1 inline-flex min-h-11 items-center gap-3 justify-self-start rounded-lg px-1 hover:bg-muted"
                     >
