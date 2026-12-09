@@ -23,13 +23,14 @@ export function MainHeader({ email, onLogout, isTitanicPage, dark, onToggleTheme
         <header className="main-header-wrap">
             <div className="main-header-inner">
                 <div className="main-header-content">
-                    <MainNav email={email} />
-                    <a className="main-header-brand" href="/">
-                        <Sparkles aria-hidden="true" />
-                        SHOMNU
-                    </a>
-                    <span className="main-header-tagline">가상과 현실을 넘나드는 생활형 플랫폼</span>
-                    <nav className="main-header-top-nav" aria-label="주 메뉴">
+                    <div className="main-header-left">
+                        <MainNav email={email} />
+                        <a className="main-header-brand" href="/">
+                            <Sparkles aria-hidden="true" />
+                            SHOMNU
+                        </a>
+                        <span className="main-header-tagline">가상과 현실을 넘나드는 생활형 플랫폼</span>
+                        {/* <nav className="main-header-top-nav" aria-label="주 메뉴">
                         {navigation.map(({ label, href, Icon }) => (
                             <a
                                 key={href}
@@ -40,7 +41,8 @@ export function MainHeader({ email, onLogout, isTitanicPage, dark, onToggleTheme
                                 {label}
                             </a>
                         ))}
-                    </nav>
+                    </nav> */}
+                    </div>
                     <div className="main-header-actions">
                         {email !== undefined ? (
                             <button type="button" onClick={onLogout} title={email}>
