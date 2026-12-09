@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
-import { useSession, type AuthSession } from "@/components/session-provider";
+import { useSession, type AuthSession } from "@/stores/session-store";
 
 export default function LoginPage() {
     const router = useRouter();

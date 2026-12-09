@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Chat } from "@/Chat";
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/stores/session-store";
 
 const projects = [
     {

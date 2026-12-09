@@ -3,7 +3,7 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { MainHeader } from "@/components/layout/main-header/MainHeader";
-import { useSession } from "@/components/session-provider";
+import { useSession } from "@/stores/session-store";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
     const router = useRouter();
