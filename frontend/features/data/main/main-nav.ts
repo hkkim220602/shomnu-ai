@@ -3,6 +3,7 @@ import {
     Bot,
     Boxes,
     Cloud,
+    Code,
     Database,
     FolderKanban,
     GitFork,
@@ -77,6 +78,7 @@ export const groups = [
             { label: "Docker", href: "https://www.docker.com/", Icon: Ship },
             { label: "Kubernetes", href: "https://kubernetes.io/", Icon: Boxes },
             { label: "AWS", href: "https://aws.amazon.com/", Icon: Server },
+            { label: "Next.js", href: "https://nextjs.org/", Icon: Code },
         ],
     },
 ] as const;

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 
 type Message = { role: string; text: string };

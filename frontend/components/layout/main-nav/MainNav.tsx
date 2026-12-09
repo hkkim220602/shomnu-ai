@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { groups, shortcuts } from "@/features/data/main/main-nav";
 
@@ -53,7 +55,7 @@ export function MainNav({ email }: { email?: string }) {
                         {email ? (
                             <span>{email}</span>
                         ) : (
-                            <a href="/#/login" onClick={() => setOpen(false)}>
+                            <a href="/sign/login" onClick={() => setOpen(false)}>
                                 로그인
                             </a>
                         )}

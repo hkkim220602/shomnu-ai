@@ -6,7 +6,15 @@ import stylistic from "@stylistic/eslint-plugin";
 
 export default [
     {
-        ignores: ["node_modules/**", "dist/**", "coverage/**", "**/*.min.js", "**/*.postcss"],
+        ignores: [
+            "node_modules/**",
+            "dist/**",
+            ".next/**",
+            "next-env.d.ts",
+            "coverage/**",
+            "**/*.min.js",
+            "**/*.postcss",
+        ],
     },
     js.configs.recommended,
     ...tseslint.configs.recommended,

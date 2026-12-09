@@ -16,11 +16,11 @@
             display: grid;
             width: 44px;
             height: 44px;
-            place-items: center;
             border: 1px solid var(--line);
-            border-radius: 12px;
+            border-radius: 50%;
             color: var(--ink);
             cursor: pointer;
+            place-items: center;
 
             &:hover,
             &[aria-expanded="true"] {
@@ -50,10 +50,12 @@
     width: 20px;
     height: 2px;
     border-radius: 2px;
-    background: currentColor;
+    background: currentcolor;
 
     @media (prefers-reduced-motion: no-preference) {
-        transition: transform 160ms ease, opacity 160ms ease;
+        transition:
+            transform 160ms ease,
+            opacity 160ms ease;
     }
 
     &-inner {
@@ -66,26 +68,26 @@
     &-common {
         &-wrap {
             position: absolute;
-            z-index: 5;
             top: calc(100% + 10px);
             left: 0;
+            z-index: 5;
             width: min(420px, calc(100vw - 32px));
             max-height: min(680px, calc(100dvh - 80px));
-            overflow-y: auto;
-            overscroll-behavior: contain;
             padding: 16px;
             border: 1px solid var(--line);
             border-radius: 16px;
             background: var(--surface);
+            overflow-y: auto;
             box-shadow: 0 16px 42px #092a2829;
+            overscroll-behavior: contain;
         }
 
         &-account {
-            overflow-wrap: anywhere;
             padding: 4px 4px 14px;
-            border-bottom: 1px solid var(--line);
-            color: var(--accent);
             font-weight: 700;
+            color: var(--accent);
+            border-bottom: 1px solid var(--line);
+            overflow-wrap: anywhere;
         }
 
         &-list {
@@ -97,13 +99,13 @@
                 }
 
                 &1 {
-                    margin-top: 12px;
                     grid-template-columns: repeat(4, minmax(0, 1fr));
+                    margin-top: 12px;
                 }
 
                 &2 {
-                    padding: 6px 10px 10px;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                    padding: 6px 10px 10px;
                 }
             }
         }
@@ -111,18 +113,18 @@
         &-item {
             &-depth {
                 &1:has(> ul) {
-                    grid-column: 1 / -1;
                     border: 1px solid var(--line);
                     border-radius: 12px;
+                    grid-column: 1 / -1;
                 }
 
                 &1 > h2 {
                     padding: 9px 12px;
                     border-radius: 11px 11px 0 0;
                     background: var(--highlight);
-                    color: var(--accent);
                     font-size: 13px;
                     font-weight: 750;
+                    color: var(--accent);
                 }
             }
         }
@@ -138,10 +140,10 @@
 
                 &1 {
                     display: grid;
-                    justify-items: center;
                     gap: 6px;
                     padding: 8px 2px;
                     text-align: center;
+                    justify-items: center;
 
                     & svg {
                         width: 38px;

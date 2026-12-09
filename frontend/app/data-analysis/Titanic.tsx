@@ -1,3 +1,5 @@
+"use client";
+
 import { Ship } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
