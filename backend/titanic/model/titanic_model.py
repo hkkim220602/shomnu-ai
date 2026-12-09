@@ -1,25 +1,15 @@
-# 모델은 OOP로 짠다
-from typing import Literal
-
-from pydantic import BaseModel, ConfigDict, Field
+import csv
+from pathlib import Path
 
 
-class TitanicPayload(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class TitanicModel:
+    def extract_train_data(self) -> list[dict[str, str]]:
+        return self._read_csv("train.csv")
 
-    sex: Literal["female", "male"]
-    age: int = Field(strict=True, ge=0, le=120)
-    passenger_class: int = Field(strict=True, ge=1, le=3)
+    def extract_test_data(self) -> list[dict[str, str]]:
+        return self._read_csv("test.csv")
 
-
-class TitanicStatistic(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    label: Literal["학습 데이터", "테스트 데이터", "학습 데이터 생존자", "학습 데이터 생존율"]
-    value: str = Field(pattern=r"^(\d+명|\d+(\.\d+)?%)$")
-
-
-class TitanicStatisticsPayload(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    statistics: list[TitanicStatistic] = Field(min_length=4, max_length=4)
+    def _read_csv(self, filename: str) -> list[dict[str, str]]:
+        path = Path(__file__).resolve().parents[1] / "data" / filename
+        with path.open(encoding="utf-8-sig", newline="") as csv_file:
+            return list(csv.DictReader(csv_file))

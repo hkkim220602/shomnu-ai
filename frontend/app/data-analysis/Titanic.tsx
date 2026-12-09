@@ -3,8 +3,37 @@ import { useEffect, useState, type FormEvent } from "react";
 
 const steps = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 
-type Statistic = { label: string; value: string };
 type Submission = "idle" | "sending" | "received" | "failed";
+
+type TitanicStatistics = {
+    count: number;
+    test_count: number;
+    train_survivor_count: number;
+    train_survival_rate_percent: number | null;
+};
+
+function isCount(value: unknown): value is number {
+    return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isTitanicStatistics(value: unknown): value is TitanicStatistics {
+    if (typeof value !== "object" || value === null) return false;
+
+    const {
+        count,
+        test_count,
+        train_survivor_count,
+        train_survival_rate_percent: rate,
+    } = value as Partial<Record<keyof TitanicStatistics, unknown>>;
+
+    return (
+        isCount(count) &&
+        isCount(test_count) &&
+        isCount(train_survivor_count) &&
+        train_survivor_count <= count &&
+        (count === 0 ? rate === null : typeof rate === "number" && rate >= 0 && rate <= 100)
+    );
+}
 
 const algorithms = [
     { name: "Logistic Regression", accuracy: 79 },
@@ -15,36 +44,17 @@ const algorithms = [
 
 export function Titanic() {
     const [submission, setSubmission] = useState<Submission>("idle");
-    const [statistics, setStatistics] = useState<Statistic[] | "failed" | null>(null);
+    const [statistics, setStatistics] = useState<TitanicStatistics | "failed" | null>(null);
 
     useEffect(() => {
         const controller = new AbortController();
 
         async function loadStatistics() {
             try {
-                const response = await fetch("/api/titanic/statistics", { signal: controller.signal });
-                const data: { statistics?: unknown } | null = response.ok ? await response.json() : null;
-                const items = data?.statistics;
+                const response = await fetch("/api/titanic", { signal: controller.signal });
+                const data: unknown = response.ok ? await response.json() : null;
 
-                if (
-                    !Array.isArray(items) ||
-                    items.length !== 4 ||
-                    !items.every(
-                        (item: unknown): item is Statistic =>
-                            typeof item === "object" &&
-                            item !== null &&
-                            "label" in item &&
-                            typeof item.label === "string" &&
-                            "value" in item &&
-                            typeof item.value === "string"
-                    )
-                ) {
-                    setStatistics("failed");
-
-                    return;
-                }
-
-                setStatistics(items);
+                if (!controller.signal.aborted) setStatistics(isTitanicStatistics(data) ? data : "failed");
             } catch {
                 if (!controller.signal.aborted) setStatistics("failed");
             }
@@ -116,14 +126,28 @@ export function Titanic() {
                 <section className="titanic-stats" aria-label="데이터 통계">
                     {statistics === null && <p role="status">통계를 불러오는 중…</p>}
                     {statistics === "failed" && <p role="alert">통계를 불러오지 못했습니다.</p>}
-                    {Array.isArray(statistics) && (
+                    {statistics && statistics !== "failed" && (
                         <dl className="titanic-stats-list">
-                            {statistics.map(({ label, value }) => (
-                                <div key={label}>
-                                    <dt>{label}</dt>
-                                    <dd>{value}</dd>
-                                </div>
-                            ))}
+                            <div>
+                                <dt>학습 데이터 승객 수</dt>
+                                <dd>{statistics.count.toLocaleString("ko-KR")}명</dd>
+                            </div>
+                            <div>
+                                <dt>테스트 데이터 승객 수</dt>
+                                <dd>{statistics.test_count.toLocaleString("ko-KR")}명</dd>
+                            </div>
+                            <div>
+                                <dt>학습 데이터 생존자 수</dt>
+                                <dd>{statistics.train_survivor_count.toLocaleString("ko-KR")}명</dd>
+                            </div>
+                            <div>
+                                <dt>학습 데이터 생존율</dt>
+                                <dd>
+                                    {statistics.train_survival_rate_percent === null
+                                        ? "집계할 학습 데이터 없음"
+                                        : `${statistics.train_survival_rate_percent.toLocaleString("ko-KR")}%`}
+                                </dd>
+                            </div>
                         </dl>
                     )}
                 </section>

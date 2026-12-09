@@ -10,6 +10,7 @@ import re
 
 # 서버 로그 관리
 import logging
+from copy import deepcopy
 
 # 파일 및 디렉터리 경로 관리
 from pathlib import Path
@@ -40,8 +41,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 if __package__:
+    from .titanic.controller.titanic_controller import get_titanic
     from .titanic.controller.titanic_controller import router as titanic_router
 else:
+    from titanic.controller.titanic_controller import get_titanic
     from titanic.controller.titanic_controller import router as titanic_router
 
 # ========================================
@@ -116,6 +119,24 @@ app = FastAPI(
     version=PROJECT_VERSION,
 )
 app.include_router(titanic_router)
+
+default_openapi = app.openapi
+
+
+def openapi_with_titanic_example():
+    schema = deepcopy(default_openapi())
+    try:
+        example = get_titanic().model_dump()
+    except OSError:
+        logger.warning("Unable to load the Titanic response example", exc_info=True)
+        return schema
+
+    response = schema["paths"]["/titanic"]["get"]["responses"]["200"]
+    response["content"]["application/json"]["example"] = example
+    return schema
+
+
+app.openapi = openapi_with_titanic_example
 
 
 # ========================================

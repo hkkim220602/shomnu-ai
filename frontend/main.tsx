@@ -2,26 +2,19 @@ import {
     ArrowDownRight,
     ArrowUp,
     ArrowUpRight,
-    Ship,
     BookOpen,
-    Bot,
     BriefcaseBusiness,
     ChartNoAxesCombined,
     Factory,
     GraduationCap,
-    House,
-    LayoutGrid,
     MessagesSquare,
-    Moon,
-    Sparkles,
-    Sun,
 } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { Chat } from "./Chat";
 import { Titanic } from "./app/data-analysis/Titanic";
 import { LoginForm } from "@/components/login-form";
-import { MainNav } from "@/components/layout/main-nav/MainNav";
+import { MainHeader } from "@/components/layout/main-header/MainHeader";
 import "./styles/tailwind.css";
 import "shomnu-global.css";
 
@@ -35,14 +28,6 @@ type HomePageProps = {
     onLogout: () => void;
     isTitanicPage: boolean;
 };
-
-const navigation = [
-    { label: "홈", href: "#home", Icon: House },
-    { label: "타이타닉", href: "/titanic", Icon: Ship },
-    { label: "강의실", href: "#classroom", Icon: GraduationCap },
-    { label: "AI 에이전트", href: "#assistant", Icon: Bot },
-    { label: "프로젝트", href: "#projects", Icon: LayoutGrid },
-];
 
 const projects = [
     {
@@ -128,7 +113,6 @@ function handlePageLink(event: MouseEvent<HTMLDivElement>) {
 
 function HomePage({ session, onLogout, isTitanicPage }: HomePageProps) {
     const [dark, setDark] = useState(false);
-    const ThemeIcon = dark ? Sun : Moon;
 
     useEffect(() => {
         if (isTitanicPage) {
@@ -139,97 +123,91 @@ function HomePage({ session, onLogout, isTitanicPage }: HomePageProps) {
     }, [isTitanicPage]);
 
     return (
-        <div className="dashboard" id="home" data-theme={dark ? "dark" : "light"} onClick={handlePageLink}>
-            <header className="dashboard-header">
-                <MainNav email={session?.email} />
-                <a className="dashboard-brand" href="/#home">
-                    <Sparkles aria-hidden="true" />
-                    SHOMNU
-                </a>
-                <span className="dashboard-tagline">실전 프로젝트로 배우는 AI 강의실</span>
-                <nav className="dashboard-top-nav" aria-label="주 메뉴">
-                    {navigation.slice(1).map(({ label, href, Icon }) => (
-                        <a
-                            key={href}
-                            href={href.startsWith("#") ? "/" + href : href}
-                            aria-current={isTitanicPage && href === "/titanic" ? "page" : undefined}
-                        >
-                            <Icon aria-hidden="true" />
-                            {label}
-                        </a>
-                    ))}
-                </nav>
-                <div className="dashboard-actions">
-                    {session ? (
-                        <button type="button" onClick={onLogout} title={session.email}>
-                            로그아웃
-                        </button>
-                    ) : (
-                        <a href="/#/login">로그인</a>
-                    )}
-                    <button type="button" aria-label="다크 모드" aria-pressed={dark} onClick={() => setDark(!dark)}>
-                        <ThemeIcon aria-hidden="true" />
-                    </button>
-                </div>
-            </header>
+        <div className="wrap" id="home" data-theme={dark ? "dark" : "light"} onClick={handlePageLink}>
+            <MainHeader
+                email={session?.email}
+                onLogout={onLogout}
+                isTitanicPage={isTitanicPage}
+                dark={dark}
+                onToggleTheme={() => setDark((current) => !current)}
+            />
 
-            {isTitanicPage ? (
-                <main className="dashboard-content" aria-label="타이타닉">
-                    <Titanic />
-                </main>
-            ) : (
-                <main className="dashboard-content" id="classroom">
-                    <section className="dashboard-hero" aria-labelledby="hero-title">
-                        <div className="dashboard-hero-art dashboard-hero-art-left" aria-hidden="true" />
-                        <div className="dashboard-hero-copy">
-                            <h1 id="hero-title">
-                                내비서 <span>AI 에이전트</span>
-                            </h1>
-                            <p>내 일에 맞게, AI를 재단하다.</p>
-                            <a href="#projects">
-                                프로젝트 바로가기 <ArrowUpRight aria-hidden="true" />
-                            </a>
-                        </div>
-                        <div className="dashboard-hero-art dashboard-hero-art-right" aria-hidden="true" />
-                    </section>
-
-                    <div className="dashboard-back">
-                        <a href="#home">
-                            맨 위로 <ArrowUp aria-hidden="true" />
-                        </a>
-                    </div>
-
-                    <section id="projects" aria-labelledby="projects-title">
-                        <h2 id="projects-title">강의 데모 프로젝트</h2>
-                        <div className="dashboard-projects">
-                            {projects.map(({ id, title, description, stack, Icon }) => (
-                                <article className="dashboard-card" id={id} key={id}>
-                                    <div className="dashboard-card-art" aria-hidden="true" />
-                                    <div className="dashboard-card-copy">
-                                        <Icon aria-hidden="true" />
-                                        <div>
-                                            <h3>{title}</h3>
-                                            <p>{description}</p>
-                                            <p>{stack}</p>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                    </section>
-
-                    <section className="dashboard-assistant" id="assistant" aria-labelledby="assistant-title">
-                        <h2 id="assistant-title">내비서 AI 에이전트</h2>
-                        {session ? (
-                            <Chat userEmail={session.email} onLogout={onLogout} />
+            <main
+                className="main-container-wrap"
+                id={isTitanicPage ? undefined : "classroom"}
+                aria-label={isTitanicPage ? "타이타닉" : undefined}
+            >
+                <div className="main-container-inner">
+                    <div className="main-container-content">
+                        {isTitanicPage ? (
+                            <Titanic />
                         ) : (
-                            <a href="#/login">
-                                로그인하고 시작하기 <ArrowDownRight aria-hidden="true" />
-                            </a>
+                            <>
+                                <section className="dashboard-hero" aria-labelledby="hero-title">
+                                    <div className="dashboard-hero-art dashboard-hero-art-left" aria-hidden="true" />
+                                    <div className="dashboard-hero-copy">
+                                        <h1 id="hero-title">
+                                            내비서 <span>AI 에이전트</span>
+                                        </h1>
+                                        <p>내 일에 맞게, AI를 재단하다.</p>
+                                        <a href="#projects">
+                                            프로젝트 바로가기 <ArrowUpRight aria-hidden="true" />
+                                        </a>
+                                    </div>
+                                    <div className="dashboard-hero-art dashboard-hero-art-right" aria-hidden="true" />
+                                </section>
+
+                                <div className="dashboard-back">
+                                    <a href="#home">
+                                        맨 위로 <ArrowUp aria-hidden="true" />
+                                    </a>
+                                </div>
+
+                                <section id="projects" aria-labelledby="projects-title">
+                                    <h2 id="projects-title">강의 데모 프로젝트</h2>
+                                    <div className="dashboard-projects">
+                                        {projects.map(({ id, title, description, stack, Icon }) => (
+                                            <article className="dashboard-card" id={id} key={id}>
+                                                <div className="dashboard-card-art" aria-hidden="true" />
+                                                <div className="dashboard-card-copy">
+                                                    <Icon aria-hidden="true" />
+                                                    <div>
+                                                        <h3>{title}</h3>
+                                                        <p>{description}</p>
+                                                        <p>{stack}</p>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        ))}
+                                    </div>
+                                </section>
+
+                                <section
+                                    className="dashboard-assistant"
+                                    id="assistant"
+                                    aria-labelledby="assistant-title"
+                                >
+                                    <h2 id="assistant-title">내비서 AI 에이전트</h2>
+                                    {session ? (
+                                        <Chat userEmail={session.email} onLogout={onLogout} />
+                                    ) : (
+                                        <a href="#/login">
+                                            로그인하고 시작하기 <ArrowDownRight aria-hidden="true" />
+                                        </a>
+                                    )}
+                                </section>
+                            </>
                         )}
-                    </section>
-                </main>
-            )}
+                    </div>
+                </div>
+            </main>
+            <footer className="main-footer-wrap">
+                <div className="main-footer-inner">
+                    <div className="main-footer-content">
+                        <a href="/">SHOMNU</a>
+                    </div>
+                </div>
+            </footer>
         </div>
     );
 }

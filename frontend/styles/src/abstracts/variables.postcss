@@ -1,14 +1,37 @@
-$primary-color: #2563eb;
-$secondary-color: #64748b;
-$background-color: #f5f5f5;
-$text-color: #222;
-$border-radius: 8px;
-$font-size: 16px;
+.wrap {
+    --surface: #fcfdfc;
+    --ink: #0c2738;
+    --muted: #4d636b;
+    --accent: #086959;
+    --line: #d6e2df;
+    --highlight: #e7f1ed;
+    --meter: #527489;
+    --success: #176842;
+    min-height: 100svh;
+    background-color: var(--surface);
+    font-family: "Geist Variable", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    color-scheme: light;
 
-.ttt {
-    &-ttt {
-        font-size: 0;
-        font-weight: 400;
-        line-height: 0;
+    &[data-theme="dark"] {
+        --surface: #101c25;
+        --ink: #e8f5f4;
+        --muted: #a8bbc3;
+        --accent: #8bdfcb;
+        --line: #354b55;
+        --highlight: #223c42;
+        --meter: #8196ae;
+        --success: #47da86;
+        color-scheme: dark;
+    }
+
+    & :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    & a:hover,
+    & button:hover {
+        color: var(--accent);
     }
 }

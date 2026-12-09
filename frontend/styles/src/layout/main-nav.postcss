@@ -27,6 +27,20 @@
                 background: var(--highlight);
                 color: var(--accent);
             }
+
+            &[aria-expanded="true"] .bar {
+                &:first-child {
+                    transform: translateY(6px) rotate(45deg);
+                }
+
+                &:nth-child(2) {
+                    opacity: 0;
+                }
+
+                &:last-child {
+                    transform: translateY(-6px) rotate(-45deg);
+                }
+            }
         }
     }
 }
@@ -37,6 +51,10 @@
     height: 2px;
     border-radius: 2px;
     background: currentColor;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 160ms ease, opacity 160ms ease;
+    }
 
     &-inner {
         display: grid;
