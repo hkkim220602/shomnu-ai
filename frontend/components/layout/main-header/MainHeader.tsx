@@ -1,5 +1,9 @@
 import { Bot, GraduationCap, LayoutGrid, Moon, Ship, Sun } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { MainNav } from "@/components/layout/main-nav/MainNav";
+import logo from "@/public/images/logo-shomnu.png";
+import logoDark from "@/public/images/logo-shomnu-dark.png";
 
 type MainHeaderProps = {
     email?: string;
@@ -25,14 +29,9 @@ export function MainHeader({ email, onLogout, isTitanicPage, dark, onToggleTheme
                 <div className="main-header-content">
                     <div className="main-header-left">
                         <MainNav email={email} />
-                        <a className="main-header-brand" href="/">
-                            <img
-                                src={dark ? "/images/logo-shomnu-dark.png" : "/images/logo-shomnu.png"}
-                                alt="SHOMNU"
-                                width={1823}
-                                height={530}
-                            />
-                        </a>
+                        <Link className="main-header-brand" href="/">
+                            <Image src={dark ? logoDark : logo} alt="SHOMNU" sizes="148px" preload />
+                        </Link>
                         <span className="main-header-tagline">가상과 현실을 넘나드는 생활형 플랫폼</span>
                         {/* <nav className="main-header-top-nav" aria-label="주 메뉴">
                         {navigation.map(({ label, href, Icon }) => (
@@ -53,7 +52,7 @@ export function MainHeader({ email, onLogout, isTitanicPage, dark, onToggleTheme
                                 로그아웃
                             </button>
                         ) : (
-                            <a href="/sign/login">로그인</a>
+                            <Link href="/sign/login">로그인</Link>
                         )}
                         <button type="button" aria-label="다크 모드" aria-pressed={dark} onClick={onToggleTheme}>
                             <ThemeIcon aria-hidden="true" />

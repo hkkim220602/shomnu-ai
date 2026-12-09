@@ -1,0 +1,199 @@
+.dashboard-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    background: #f8e5bd;
+    color: #0a2539;
+    overflow: hidden;
+}
+
+.dashboard-hero-art {
+    background: #ae311f;
+    background-image: url("/images/dashboard-atlas.png");
+    background-size: 300% 300%;
+    aspect-ratio: 1;
+}
+
+.dashboard-hero-art-left {
+    display: none;
+    background-position: 0 0;
+}
+
+.dashboard-hero-art-right {
+    align-self: center;
+    background-position: 50% 0;
+}
+
+.dashboard-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.dashboard-hero h1 {
+    font-size: clamp(38px, 5.5vw, 86px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.09em;
+}
+
+.dashboard-hero h1 span {
+    display: block;
+    font-size: 0.62em;
+    color: #a62c1b;
+}
+
+.dashboard-hero p {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.dashboard-hero a,
+.dashboard-assistant > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #0a2539;
+    font-size: 13px;
+    font-weight: 750;
+    color: #fff;
+}
+.dashboard-hero a:hover,
+.dashboard-assistant > a:hover {
+    background: #126250;
+    color: #fff;
+}
+.dashboard-hero a svg,
+.dashboard-assistant > a svg,
+.dashboard-back svg {
+    width: 13px;
+    height: 13px;
+}
+.dashboard-back {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 11px;
+    color: var(--accent);
+    margin-block: 20px 12px;
+}
+.dashboard-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.dashboard-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.dashboard-card {
+    position: relative;
+    display: flex;
+    align-items: end;
+    min-height: 168px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #122f41;
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+}
+.dashboard-card:target {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.dashboard-card-art,
+.dashboard-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+}
+.dashboard-card-art {
+    top: 50%;
+    bottom: auto;
+    height: auto;
+    background-image: url("/images/dashboard-atlas.png");
+    background-position: var(--art-position);
+    background-size: 300% 300%;
+    transform: translateY(-50%);
+    aspect-ratio: 1;
+}
+.dashboard-card::after {
+    background: linear-gradient(180deg, #07192300 8%, #071923de 68%, #071923 100%);
+    content: "";
+}
+.dashboard-card-copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.dashboard-card-copy svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: #a4ead9;
+}
+.dashboard-card h3 {
+    font-size: 15px;
+    font-weight: 750;
+}
+.dashboard-card p {
+    margin-top: 3px;
+    font-size: 11px;
+}
+.dashboard-assistant {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+}
+.dashboard-assistant h2 {
+    margin-bottom: 4px;
+}
+
+#education {
+    --art-position: 100% 0%;
+}
+
+#career {
+    --art-position: 0% 50%;
+}
+
+#voc {
+    --art-position: 50% 50%;
+}
+
+#investment {
+    --art-position: 100% 50%;
+}
+
+#factory {
+    --art-position: 0% 100%;
+}
+
+#coach {
+    --art-position: 50% 100%;
+}
+
+/* PC + Tablet */
+@media screen and (width >= 768px) {
+    .dashboard-hero {
+        grid-template-columns: 32% 36% 32%;
+    }
+    .dashboard-hero-art-left {
+        display: block;
+    }
+}
+
+/* Tablet + Mobile */
+@media screen and (width < 1024px) {
+    .dashboard-projects {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    }
+}

@@ -5,13 +5,5 @@
     "singleQuote": false,
     "printWidth": 120,
     "trailingComma": "es5",
-    "endOfLine": "lf",
-    "overrides": [
-        {
-            "files": "**/*.postcss",
-            "options": {
-                "parser": "scss"
-            }
-        }
-    ]
+    "endOfLine": "lf"
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/tailwind.css";
-import "shomnu-global.css";
+import "@/styles/global.css";
 
 export const metadata: Metadata = {
     title: "SHOMNU",

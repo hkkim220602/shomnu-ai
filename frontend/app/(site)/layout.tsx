@@ -1,52 +1,17 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MainHeader } from "@/components/layout/main-header/MainHeader";
 import { useSession } from "@/stores/session-store";
+import { useTheme } from "@/stores/theme-store";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
     const router = useRouter();
-    const pathname = usePathname();
+    const isTitanicPage = usePathname() === "/titanic";
     const { session, setSession } = useSession();
-    const [dark, setDark] = useState(false);
-    const isTitanicPage = pathname === "/titanic";
-
-    useEffect(() => {
-        if (isTitanicPage) {
-            window.scrollTo(0, 0);
-        } else {
-            document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-        }
-    }, [isTitanicPage]);
-
-    // 내부 링크는 새로고침 없이 이동해 인증 세션 상태를 유지
-    function handlePageLink(event: MouseEvent<HTMLDivElement>) {
-        if (
-            event.defaultPrevented ||
-            event.button !== 0 ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey
-        ) {
-            return;
-        }
-
-        const link = event.target instanceof Element ? event.target.closest("a") : null;
-
-        if (
-            !link ||
-            link.target ||
-            link.origin !== window.location.origin ||
-            link.pathname === window.location.pathname
-        ) {
-            return;
-        }
-
-        event.preventDefault();
-        router.push(link.pathname + link.search + link.hash);
-    }
+    const { dark, toggleTheme } = useTheme();
 
     // 로그아웃 처리
     function handleLogout() {
@@ -55,13 +20,13 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     }
 
     return (
-        <div className="wrap" id="home" data-theme={dark ? "dark" : "light"} onClick={handlePageLink}>
+        <div className="wrap" id="home" data-theme={dark ? "dark" : "light"}>
             <MainHeader
                 email={session?.email}
                 onLogout={handleLogout}
                 isTitanicPage={isTitanicPage}
                 dark={dark}
-                onToggleTheme={() => setDark((current) => !current)}
+                onToggleTheme={toggleTheme}
             />
 
             <main
@@ -76,7 +41,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <footer className="main-footer-wrap">
                 <div className="main-footer-inner">
                     <div className="main-footer-content">
-                        <a href="/">SHOMNU</a>
+                        <Link href="/">SHOMNU</Link>
                     </div>
                 </div>
             </footer>

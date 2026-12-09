@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { groups, shortcuts } from "@/features/data/main/main-nav";
 
 export function MainNav({ email }: { email?: string }) {
@@ -55,18 +56,18 @@ export function MainNav({ email }: { email?: string }) {
                         {email ? (
                             <span>{email}</span>
                         ) : (
-                            <a href="/sign/login" onClick={() => setOpen(false)}>
+                            <Link href="/sign/login" onClick={() => setOpen(false)}>
                                 로그인
-                            </a>
+                            </Link>
                         )}
                     </div>
                     <ul className="nav-common-list-depth1">
                         {shortcuts.map(({ label, href, Icon }) => (
                             <li key={href} className="nav-common-item-depth1">
-                                <a href={href} className="nav-common-link-depth1" onClick={() => setOpen(false)}>
+                                <Link href={href} className="nav-common-link-depth1" onClick={() => setOpen(false)}>
                                     <Icon aria-hidden="true" />
                                     <span className="text">{label}</span>
-                                </a>
+                                </Link>
                             </li>
                         ))}
                         {groups.map(({ id, label, items }) => (
@@ -79,7 +80,7 @@ export function MainNav({ email }: { email?: string }) {
                                         return (
                                             <li key={label} className="nav-common-item-depth2">
                                                 {href ? (
-                                                    <a
+                                                    <Link
                                                         className="nav-common-link-depth2"
                                                         href={href}
                                                         target={external ? "_blank" : undefined}
@@ -88,7 +89,7 @@ export function MainNav({ email }: { email?: string }) {
                                                     >
                                                         <Icon aria-hidden="true" />
                                                         <span className="text">{label}</span>
-                                                    </a>
+                                                    </Link>
                                                 ) : (
                                                     <span className="nav-common-link-depth2" aria-disabled="true">
                                                         <Icon aria-hidden="true" />

@@ -1,7 +1,6 @@
-# Vite / React
+# Node / React
 node_modules/
 dist/
-.vite/
 
 # Next.js
 .next/

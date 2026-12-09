@@ -11,8 +11,9 @@ import {
     GraduationCap,
     MessagesSquare,
 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Chat } from "@/Chat";
+import { Chat } from "@/components/chat";
 import { useSession } from "@/stores/session-store";
 
 const projects = [
@@ -116,9 +117,9 @@ export default function HomePage() {
                 {session ? (
                     <Chat userEmail={session.email} onLogout={handleLogout} />
                 ) : (
-                    <a href="/sign/login">
+                    <Link href="/sign/login">
                         로그인하고 시작하기 <ArrowDownRight aria-hidden="true" />
-                    </a>
+                    </Link>
                 )}
             </section>
         </>

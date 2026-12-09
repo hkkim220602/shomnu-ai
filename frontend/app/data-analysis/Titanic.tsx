@@ -2,6 +2,8 @@
 
 import { Ship } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
+import titanicHero from "@/public/images/titanic-hero.png";
 
 const steps = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 
@@ -102,11 +104,12 @@ export function Titanic() {
 
     return (
         <article className="titanic" aria-labelledby="titanic-title">
-            <img
+            <Image
                 className="titanic-hero"
-                src="/images/titanic-hero.png"
+                src={titanicHero}
                 alt="달빛 아래 북대서양을 항해하는 타이타닉"
-                fetchPriority="high"
+                sizes="(max-width: 1650px) 100vw, 1600px"
+                preload
             />
 
             <section className="titanic-dashboard" aria-labelledby="titanic-title">

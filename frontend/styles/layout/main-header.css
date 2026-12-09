@@ -1,0 +1,112 @@
+﻿.main-header-wrap {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    background-color: var(--surface);
+}
+.main-header-inner {
+    position: relative;
+}
+.main-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(12px, 2vw, 36px);
+    width: 100%;
+    max-width: 1650px;
+    min-height: 70px;
+    margin-inline: auto;
+    padding-inline: 25px;
+}
+.main-header-left,
+.main-header-right {
+    display: flex;
+    align-items: center;
+}
+.main-header-left {
+    gap: clamp(8px, 2vw, 24px);
+    min-width: 0;
+}
+.main-header-brand {
+    flex: none;
+    width: 148px;
+}
+.main-header-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.main-header-tagline {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+}
+.main-header-top-nav {
+    display: none;
+    flex: 1;
+    justify-content: center;
+    gap: clamp(14px, 2.5vw, 44px);
+}
+.main-header-top-nav a {
+    display: grid;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 650;
+    justify-items: center;
+}
+.main-header-top-nav svg {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+.main-header-right {
+    flex: none;
+    gap: 6px;
+}
+.main-header-right > * {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.main-header-right svg {
+    width: 16px;
+    height: 16px;
+}
+
+[data-theme="dark"] .main-header-brand {
+    border-radius: 6px;
+}
+
+/* PC + Tablet */
+@media screen and (width >= 768px) {
+    .main-header-top-nav {
+        display: flex;
+    }
+
+    .main-header-tagline {
+        display: block;
+    }
+}
+
+/* Tablet + Mobile */
+@media screen and (width < 1024px) {
+    .main-header-content {
+        padding-inline: 16px;
+    }
+}
+
+@media screen and (width < 768px) {
+    .main-header-brand {
+        width: 114px;
+    }
+}
