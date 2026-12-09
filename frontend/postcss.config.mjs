@@ -1,8 +1,10 @@
 /**
  * Next.js PostCSS Configuration (Tailwind CSS / shadcn)
  */
-export default {
+const postcssConfig = {
     plugins: {
         "@tailwindcss/postcss": {},
     },
 };
+
+export default postcssConfig;

@@ -3,11 +3,21 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import prettierRecommended from "eslint-plugin-prettier/recommended";
 import stylistic from "@stylistic/eslint-plugin";
+import nextVitals from "eslint-config-next/core-web-vitals";
 
-export default [
+const eslintConfig = [
     {
-        ignores: ["node_modules/**", ".next/**", "next-env.d.ts", "coverage/**", "**/*.min.js"],
+        ignores: [
+            "node_modules/**",
+            "dist/**",
+            ".next/**",
+            "next-env.d.ts",
+            "coverage/**",
+            "**/*.min.js",
+            "**/*.postcss",
+        ],
     },
+    ...nextVitals,
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {
@@ -110,3 +120,5 @@ export default [
         },
     },
 ];
+
+export default eslintConfig;

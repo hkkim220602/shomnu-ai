@@ -1,23 +1,18 @@
 "use client";
 
 import { useState, type ComponentProps, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useSession } from "@/stores/session-store";
 
-type LoginSuccess = {
-    email: string;
-    accessToken: string;
-};
-
-type LoginFormProps = ComponentProps<"div"> & {
-    onLogin?: (session: LoginSuccess) => void;
-};
-
-export function LoginForm({ className, onLogin, ...props }: LoginFormProps) {
+export function LoginForm({ className, ...props }: ComponentProps<"div">) {
+    const router = useRouter();
+    const setSession = useSession((state) => state.setSession);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -60,7 +55,9 @@ export function LoginForm({ className, onLogin, ...props }: LoginFormProps) {
                 throw new Error("Supabase 로그인 승인 정보를 확인할 수 없습니다.");
             }
 
-            onLogin?.({ email: data.email, accessToken: data.access_token });
+            // Supabase 승인(백엔드 검증) 후에만 세션 저장 및 홈 이동
+            setSession({ email: data.email, accessToken: data.access_token });
+            router.push("/");
         } catch (err) {
             if (err instanceof TypeError) {
                 setError("인증 서버에 연결할 수 없습니다.");

@@ -1,0 +1,225 @@
+.dashboard {
+    &-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40%;
+        background: #f8e5bd;
+        color: #0b0d3f;
+        overflow: hidden;
+
+        &-art {
+            background: #ae311f;
+            background-image: url("/images/dashboard-atlas.png");
+            background-size: 300% 300%;
+            aspect-ratio: 1;
+
+            &-left {
+                display: none;
+                background-position: 0 0;
+            }
+
+            &-right {
+                align-self: center;
+                background-position: 50% 0;
+            }
+        }
+
+        &-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        & h1 {
+            font-size: clamp(38px, 5.5vw, 86px);
+            font-weight: 900;
+            line-height: 1.06;
+            letter-spacing: -0.09em;
+        }
+
+        & h1 span {
+            display: block;
+            font-size: 0.62em;
+            color: #6d28d9;
+        }
+
+        & p {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+    }
+
+    &-hero a,
+    &-assistant > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 9px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #0b0d3f;
+        font-size: 13px;
+        font-weight: 750;
+        color: #fff;
+    }
+
+    &-hero a:hover,
+    &-assistant > a:hover {
+        background: var(--brand-gradient);
+        color: #fff;
+    }
+
+    &-hero a svg,
+    &-assistant > a svg,
+    &-back svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    &-back {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 11px;
+        color: var(--accent);
+        margin-block: 20px 12px;
+
+        & a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    }
+
+    &-projects {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    &-card {
+        position: relative;
+        display: flex;
+        align-items: end;
+        min-height: 168px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #10133a;
+        color: #fff;
+        overflow: hidden;
+        isolation: isolate;
+
+        &:target {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &-art,
+        &::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+        }
+
+        &-art {
+            top: 50%;
+            bottom: auto;
+            height: auto;
+            background-image: url("/images/dashboard-atlas.png");
+            background-position: var(--art-position);
+            background-size: 300% 300%;
+            transform: translateY(-50%);
+            aspect-ratio: 1;
+        }
+
+        &::after {
+            background: linear-gradient(180deg, #0a0c2e00 8%, #0a0c2ede 68%, #0a0c2e 100%);
+            content: "";
+        }
+
+        &-copy {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            & svg {
+                flex: none;
+                width: 22px;
+                height: 22px;
+                color: #a5b4fc;
+            }
+        }
+
+        & h3 {
+            font-size: 15px;
+            font-weight: 750;
+        }
+
+        & p {
+            margin-top: 3px;
+            font-size: 11px;
+        }
+    }
+
+    &-assistant {
+        margin-top: 28px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+
+        & h2 {
+            margin-bottom: 4px;
+        }
+    }
+}
+
+#education {
+    --art-position: 100% 0%;
+}
+
+#career {
+    --art-position: 0% 50%;
+}
+
+#voc {
+    --art-position: 50% 50%;
+}
+
+#investment {
+    --art-position: 100% 50%;
+}
+
+#factory {
+    --art-position: 0% 100%;
+}
+
+#coach {
+    --art-position: 50% 100%;
+}
+
+/* PC + Tablet */
+@media screen and (width >= 768px) {
+    .dashboard {
+        &-hero {
+            grid-template-columns: 32% 36% 32%;
+
+            &-art {
+                &-left {
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+/* Tablet + Mobile */
+@media screen and (width < 1024px) {
+    .dashboard {
+        &-projects {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        }
+    }
+}
