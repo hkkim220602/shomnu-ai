@@ -24,6 +24,13 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND_DIR="$ROOT_DIR/backend"
 FRONTEND_DIR="$ROOT_DIR/frontend"
 
+# PostCSS 경로 설정
+STYLE_SRC_DIR="$FRONTEND_DIR/styles/src"
+STYLE_DIST_DIR="$FRONTEND_DIR/styles/dist"
+
+STYLE_ENTRY="$STYLE_SRC_DIR/global.postcss"
+STYLE_OUTPUT="$STYLE_DIST_DIR/global.css"
+
 # 프로젝트 최상위 경로 이동
 cd "$ROOT_DIR"
 
@@ -79,6 +86,23 @@ info "프로젝트 디렉토리 확인"
 success "프로젝트 디렉토리 확인 완료"
 
 # ========================================
+# PostCSS 원본 파일 확인
+# ========================================
+
+info "PostCSS 원본 파일 확인"
+
+[[ -d "$STYLE_SRC_DIR" ]] \
+    || error "PostCSS 원본 디렉토리가 없습니다: $STYLE_SRC_DIR"
+
+[[ -f "$STYLE_ENTRY" ]] \
+    || error "PostCSS 원본 파일이 없습니다: $STYLE_ENTRY"
+
+# PostCSS 설정 파일은 PostCSS CLI에서 자동 탐색
+# 특정 설정 파일명 및 확장자를 강제하지 않음
+
+success "PostCSS 원본 파일 확인 완료"
+
+# ========================================
 # Conda 설치 확인
 # ========================================
 
@@ -91,7 +115,9 @@ CONDA_BASE="$(conda info --base)"
 
 # Windows 경로를 Git Bash 경로로 변환
 if command -v cygpath >/dev/null 2>&1; then
+
     CONDA_BASE="$(cygpath -u "$CONDA_BASE")"
+
 fi
 
 CONDA_SCRIPT="$CONDA_BASE/etc/profile.d/conda.sh"
@@ -113,7 +139,7 @@ info "Conda 가상환경 활성화: $CONDA_ENV"
 conda activate "$CONDA_ENV" \
     || error "Conda 가상환경 활성화 실패"
 
-success "Conda 가상환경 활성화 완료"
+success "Conda 가상환경 활성화 완료: $CONDA_DEFAULT_ENV"
 
 # ========================================
 # 개발 도구 확인
@@ -140,7 +166,9 @@ echo " Conda  : $(conda --version)"
 FORCE_INSTALL=false
 
 if [[ "${1:-}" == "--install" ]]; then
+
     FORCE_INSTALL=true
+
 fi
 
 # ========================================
@@ -180,15 +208,22 @@ fi
 info "Frontend 의존성 확인"
 
 if [[ "$FORCE_INSTALL" == true ]] || \
-   [[ ! -d "$FRONTEND_DIR/node_modules" ]]; then
+   [[ ! -d "$FRONTEND_DIR/node_modules" ]] || \
+   [[ ! -d "$FRONTEND_DIR/node_modules/vite" ]] || \
+   [[ ! -d "$FRONTEND_DIR/node_modules/postcss-cli" ]] || \
+   [[ ! -d "$FRONTEND_DIR/node_modules/concurrently" ]]; then
 
     (
         cd "$FRONTEND_DIR"
 
         if [[ -f "package-lock.json" ]]; then
+
             npm ci
+
         else
+
             npm install
+
         fi
     )
 
@@ -196,7 +231,56 @@ if [[ "$FORCE_INSTALL" == true ]] || \
 
 else
 
-    success "Frontend 패키지 설치 생략"
+    success "Frontend 패키지 설치 확인"
+
+fi
+
+# ========================================
+# PostCSS 개발용 스타일 사전 컴파일
+# ========================================
+
+info "PostCSS 개발용 스타일 컴파일"
+
+# 컴파일 출력 디렉토리 생성
+mkdir -p "$STYLE_DIST_DIR"
+
+# 기존 컴파일 결과 제거
+rm -f "$STYLE_OUTPUT"
+rm -f "$STYLE_OUTPUT.map"
+
+# 개발용 스타일 컴파일
+if ! (
+    cd "$FRONTEND_DIR"
+
+    npm run styles:dev
+); then
+
+    error "PostCSS 컴파일 실패. package.json 및 스타일 원본 파일을 확인하세요."
+
+fi
+
+# 컴파일 결과 확인
+[[ -f "$STYLE_OUTPUT" ]] \
+    || error "PostCSS 컴파일 결과물이 생성되지 않았습니다."
+
+success "PostCSS 개발용 스타일 컴파일 완료"
+
+echo " Style Source : $STYLE_ENTRY"
+echo " Style Output : $STYLE_OUTPUT"
+
+# ========================================
+# Source Map 확인
+# ========================================
+
+info "PostCSS Source Map 확인"
+
+if grep -q "sourceMappingURL=" "$STYLE_OUTPUT"; then
+
+    success "Source Map 참조 확인 완료"
+
+else
+
+    warning "CSS Source Map 참조를 찾을 수 없습니다."
 
 fi
 
@@ -206,17 +290,18 @@ fi
 
 check_port() {
 
-    local PORT="$1"
+    local HOST="$1"
+    local PORT="$2"
 
     if ! python -c '
 import socket
 import sys
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-    sock.bind(("127.0.0.1", int(sys.argv[1])))
-' "$PORT" >/dev/null 2>&1; then
+    sock.bind((sys.argv[1], int(sys.argv[2])))
+' "$HOST" "$PORT" >/dev/null 2>&1; then
 
-        error "$PORT 포트를 사용할 수 없습니다."
+        error "$HOST:$PORT 포트를 사용할 수 없습니다."
 
     fi
 
@@ -224,8 +309,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
 
 info "개발 서버 포트 확인"
 
-check_port "$BACKEND_PORT"
-check_port "$FRONTEND_PORT"
+check_port "$BACKEND_HOST" "$BACKEND_PORT"
+check_port "$FRONTEND_HOST" "$FRONTEND_PORT"
 
 success "포트 확인 완료"
 
@@ -247,12 +332,10 @@ stop_process() {
     [[ -n "$PID" ]] || return 0
 
     # Windows 프로세스 트리 종료
+    local WIN_PID
     if command -v taskkill.exe >/dev/null 2>&1 && \
-       [[ -r "/proc/$PID/winpid" ]]; then
-
-        local WIN_PID
-
-        WIN_PID="$(cat "/proc/$PID/winpid")"
+       WIN_PID="$(cat "/proc/$PID/winpid" 2>/dev/null)" && \
+       [[ -n "$WIN_PID" ]]; then
 
         MSYS2_ARG_CONV_EXCL="*" \
             taskkill.exe /PID "$WIN_PID" /T /F \
@@ -273,6 +356,7 @@ cleanup() {
     trap - EXIT INT TERM
 
     echo ""
+
     warning "개발 서버 종료 중..."
 
     stop_process "$FRONTEND_PID"
@@ -297,6 +381,8 @@ echo -e "${CYAN}========================================${RESET}"
 
 echo " Project     : $ROOT_DIR"
 echo " Environment : $CONDA_ENV"
+echo " Style Entry : styles/src/global.postcss"
+echo " Style Output: styles/dist/global.css"
 echo ""
 
 echo -e "${GREEN} Backend  : http://$BACKEND_HOST:$BACKEND_PORT${RESET}"
@@ -337,10 +423,8 @@ info "Frontend 서버 실행"
 (
     cd "$FRONTEND_DIR"
 
-    exec npm run dev -- \
-        --host "$FRONTEND_HOST" \
-        --port "$FRONTEND_PORT" \
-        --strictPort
+    # 사전 컴파일을 완료했으므로 predev 중복 실행 방지
+    exec npm --ignore-scripts run dev
 ) &
 
 FRONTEND_PID=$!
@@ -354,4 +438,16 @@ info "Frontend PID: $FRONTEND_PID"
 info "Backend / Frontend 프로세스 실행 중"
 
 # 어느 한쪽 서버가 종료되면 나머지 서버도 종료
-wait -n "$BACKEND_PID" "$FRONTEND_PID"
+if wait -n "$BACKEND_PID" "$FRONTEND_PID"; then
+
+    warning "개발 서버 프로세스가 종료되었습니다."
+
+else
+
+    EXIT_CODE=$?
+
+    warning "개발 서버 실행 오류: Exit Code $EXIT_CODE"
+
+    exit "$EXIT_CODE"
+
+fi

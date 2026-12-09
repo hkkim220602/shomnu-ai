@@ -39,6 +39,11 @@ from fastapi.middleware.cors import CORSMiddleware
 # 요청 데이터 모델 및 유효성 검증
 from pydantic import BaseModel
 
+if __package__:
+    from .titanic.controller.titanic_controller import router as titanic_router
+else:
+    from titanic.controller.titanic_controller import router as titanic_router
+
 # ========================================
 # 프로젝트 기본 정보
 # ========================================
@@ -110,6 +115,7 @@ app = FastAPI(
     description="SHOMNU AI Backend API Server",
     version=PROJECT_VERSION,
 )
+app.include_router(titanic_router)
 
 
 # ========================================
