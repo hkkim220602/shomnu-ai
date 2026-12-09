@@ -10,8 +10,7 @@ disable-model-invocation: true
 
 ```bash
 cd backend
-source venv/Scripts/activate
-python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+./venv/Scripts/python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 - 접속 주소: http://127.0.0.1:8000
