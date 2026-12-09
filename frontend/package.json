@@ -3,9 +3,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "styles:dev": "postcss styles/src/global.postcss -o styles/dist/global.css --env development --config styles",
-        "styles:watch": "postcss styles/src/global.postcss -o styles/dist/global.css --env development --config styles --watch",
-        "styles:build": "postcss styles/src/global.postcss -o styles/dist/production/global.css --env production --config styles --no-map",
+        "styles:dev": "postcss styles/src/global.postcss -o public/styles/global.css --env development --config styles --inline-map",
+        "styles:watch": "postcss styles/src/global.postcss -o public/styles/global.css --env development --config styles --inline-map --watch",
+        "styles:build": "postcss styles/src/global.postcss -o public/styles/global.css --env production --config styles --no-map",
         "predev": "npm run styles:dev",
         "dev": "concurrently -k -n STYLE,NEXT \"npm run styles:watch\" \"next dev --hostname 127.0.0.1 --port 5173\"",
         "prebuild": "npm run styles:build",
