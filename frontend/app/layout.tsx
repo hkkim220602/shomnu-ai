@@ -10,6 +10,17 @@ import "@/styles/tailwind.css";
  */
 export const metadata: Metadata = {
     title: "SHOMNU",
+
+    // 파비콘: public/images/favicon
+    icons: {
+        icon: [
+            { url: "/images/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+            { url: "/images/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+            { url: "/images/favicon/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+            { url: "/images/favicon/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+        ],
+        apple: [{ url: "/images/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
 };
 
 /**

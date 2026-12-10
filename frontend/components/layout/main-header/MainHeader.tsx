@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MainNav } from "@/components/layout/main-nav/MainNav";
-import logo from "@/public/images/logo-shomnu.png";
-import logoDark from "@/public/images/logo-shomnu-dark.png";
+import logo from "@/public/images/logo/logo-shomnu.png";
+import logoDark from "@/public/images/logo/logo-shomnu-dark.png";
 import { useSession } from "@/stores/session-store";
 import { useTheme } from "@/stores/theme-store";
 

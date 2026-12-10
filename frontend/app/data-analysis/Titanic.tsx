@@ -3,7 +3,7 @@
 import { Ship } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import titanicHero from "@/public/images/titanic-hero.png";
+import titanicHero from "@/public/images/background/titanic-hero.png";
 
 const steps = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 
