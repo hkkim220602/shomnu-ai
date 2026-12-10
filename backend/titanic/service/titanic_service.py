@@ -20,6 +20,24 @@ class TitanicSevice:
         logger.info("Titanic dataset statistics: %s", statistics)
         return statistics
 
+    def predict_survival(self, sex: str, age: float, passenger_class: int) -> float:
+        neighbors = []
+        for row in TitanicModel().extract_train_data():
+            if row["Sex"] != sex or row["Pclass"] != str(passenger_class):
+                continue
+            if not row["Age"] or row["Survived"] not in {"0", "1"}:
+                continue
+            neighbors.append((abs(float(row["Age"]) - age), int(row["Survived"])))
+
+        if not neighbors:
+            raise ValueError("No labeled Titanic passengers match the prediction inputs")
+
+        neighbors.sort()
+        # Include every passenger tied at the 15th neighbor's age distance.
+        cutoff = neighbors[min(15, len(neighbors)) - 1][0]
+        outcomes = [survived for distance, survived in neighbors if distance <= cutoff]
+        return round(sum(outcomes) * 100 / len(outcomes), 2)
+
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)

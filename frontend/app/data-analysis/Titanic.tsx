@@ -7,7 +7,7 @@ import titanicHero from "@/public/images/background/titanic-hero.png";
 
 const steps = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
 
-type Submission = "idle" | "sending" | "received" | "failed";
+type Submission = "idle" | "sending" | "failed" | { probability: number };
 
 type TitanicStatistics = {
     count: number;
@@ -73,9 +73,10 @@ export function Titanic() {
         event.preventDefault();
 
         const fields = new FormData(event.currentTarget);
+        const age = fields.get("age");
         const payload = {
             sex: fields.get("sex"),
-            age: Number(fields.get("age")),
+            age: typeof age === "string" && age.trim() ? Number(age) : null,
             passenger_class: Number(fields.get("passenger_class")),
         };
 
@@ -94,9 +95,12 @@ export function Titanic() {
                 return;
             }
 
-            const data: { status?: unknown } | null = await response.json();
+            const data: { survival_probability_percent?: unknown } | null = await response.json();
+            const probability = data?.survival_probability_percent;
 
-            setSubmission(data?.status === "received" ? "received" : "failed");
+            setSubmission(
+                typeof probability === "number" && probability >= 0 && probability <= 100 ? { probability } : "failed"
+            );
         } catch {
             setSubmission("failed");
         }
@@ -200,12 +204,15 @@ export function Titanic() {
                             <button type="submit" disabled={submission === "sending"}>
                                 {submission === "sending" ? "전송 중…" : "입력값 전송하기"}
                             </button>
-                            {submission === "received" && <p role="status">서버에서 입력값을 받았습니다.</p>}
-                            {submission === "failed" && <p role="alert">입력값을 전송하지 못했습니다.</p>}
+                            {submission === "failed" && <p role="alert">생존 가능성을 예측하지 못했습니다.</p>}
                         </form>
-                        <div className="titanic-result">
-                            <p>예측 결과 예시</p>
-                            <strong>생존</strong>
+                        <div className="titanic-result" role="status">
+                            <p>예측 생존율</p>
+                            <strong>
+                                {typeof submission === "object"
+                                    ? `${submission.probability.toLocaleString("ko-KR")}%`
+                                    : "—"}
+                            </strong>
                         </div>
                     </section>
                 </div>
