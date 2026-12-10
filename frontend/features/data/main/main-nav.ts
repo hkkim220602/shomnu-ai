@@ -41,7 +41,7 @@ export const groups = [
             { label: "AI 쇼룸", href: "/#projects", Icon: Bot },
             { label: "에이전트", href: "/#assistant", Icon: Bot },
             { label: "활동기록", href: null, Icon: NotebookPen },
-            { label: "강의노트", href: null, Icon: BookOpen },
+            { label: "학습내용", href: "/learn", Icon: BookOpen },
             { label: "기술문답", href: null, Icon: ListChecks },
             { label: "프로젝트", href: "/#projects", Icon: FolderKanban },
             { label: "슬라이드", href: null, Icon: Presentation },

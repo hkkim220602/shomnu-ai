@@ -1,0 +1,271 @@
+.learn {
+    --learn-panel: var(--highlight);
+    --learn-line: var(--line);
+    --learn-text: var(--ink);
+    --learn-muted: var(--muted);
+    display: grid;
+    gap: 24px;
+    color: var(--learn-text);
+
+    &-sidebar {
+        display: grid;
+        align-content: start;
+        gap: 20px;
+        padding: 20px 16px;
+        border-radius: 12px;
+        background: var(--learn-panel);
+
+        &-profile {
+            display: grid;
+            gap: 4px;
+            text-align: center;
+
+            & strong {
+                font-size: 16px;
+                font-weight: 750;
+            }
+
+            & span {
+                font-size: 13px;
+                color: var(--learn-muted);
+            }
+        }
+
+        &-count {
+            display: grid;
+            font-size: 13px;
+            color: var(--learn-muted);
+
+            & span {
+                font-size: 17px;
+                color: var(--learn-text);
+            }
+        }
+
+        &-title {
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        &-list {
+            display: grid;
+            gap: 2px;
+        }
+
+        &-category {
+            & summary {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                min-height: 36px;
+                font-size: 14px;
+                color: var(--learn-muted);
+                cursor: pointer;
+                list-style: none;
+
+                &::-webkit-details-marker {
+                    display: none;
+                }
+
+                &:hover {
+                    color: var(--accent);
+                }
+
+                & svg {
+                    width: 16px;
+                    height: 16px;
+                    transition: transform 0.2s ease;
+                }
+            }
+
+            &[open] summary svg {
+                transform: rotate(90deg);
+            }
+
+            & ul {
+                display: grid;
+                gap: 2px;
+                padding-bottom: 6px;
+                padding-left: 10px;
+            }
+
+            & a {
+                display: block;
+                padding: 6px 8px;
+                border-radius: 6px;
+                font-size: 13px;
+                line-height: 1.5;
+                color: var(--learn-muted);
+
+                &[aria-current="page"] {
+                    background: var(--surface);
+                    font-weight: 650;
+                    color: var(--accent);
+                }
+            }
+        }
+    }
+
+    &-article {
+        width: 100%;
+        min-width: 0;
+        max-width: 1080px;
+        margin-inline: auto;
+
+        &-header {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--learn-line);
+
+            & p,
+            & time {
+                font-size: 13px;
+                color: var(--learn-muted);
+            }
+
+            & h1 {
+                font-size: clamp(22px, 3vw, 30px);
+                font-weight: 750;
+                line-height: 1.35;
+            }
+        }
+
+        &-body {
+            display: grid;
+            gap: 36px;
+            margin-top: 36px;
+            line-height: 1.85;
+
+            & section {
+                display: grid;
+                gap: 16px;
+            }
+
+            & h2 {
+                margin-bottom: 0;
+                font-size: 24px;
+                font-weight: 650;
+            }
+
+            & h3 {
+                font-size: 19px;
+                font-weight: 650;
+            }
+
+            & ul {
+                display: grid;
+                gap: 6px;
+                padding-left: 1.25em;
+                list-style-type: disc;
+            }
+
+            & code {
+                padding: 2px 6px;
+                border-radius: 5px;
+                background: var(--learn-panel);
+                font-size: 0.9em;
+            }
+
+            & pre {
+                padding: 16px;
+                border-radius: 12px;
+                background: var(--learn-panel);
+                line-height: 1.6;
+                overflow-x: auto;
+
+                & code {
+                    padding: 0;
+                    background: none;
+                }
+            }
+
+            & table {
+                width: 100%;
+                font-size: 14px;
+                border-collapse: collapse;
+            }
+
+            & th,
+            & td {
+                padding: 10px 12px;
+                border: 1px solid var(--learn-line);
+                text-align: left;
+            }
+
+            & thead th {
+                background: var(--learn-panel);
+            }
+        }
+    }
+
+    &-toc {
+        padding: 20px;
+        border-radius: 12px;
+        background: var(--learn-panel);
+
+        &-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            font-size: 16px;
+            border-bottom: 1px solid var(--learn-muted);
+
+            & svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        & a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 32px;
+            font-size: 14px;
+            color: var(--learn-muted);
+
+            & svg {
+                flex: none;
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        &-sub a {
+            padding-left: 16px;
+        }
+    }
+
+    &-callout {
+        padding: 20px 24px;
+        border-radius: 12px;
+        background: var(--learn-panel);
+        color: var(--learn-muted);
+
+        & strong {
+            color: var(--learn-text);
+        }
+    }
+}
+
+/* PC */
+@media screen and (width >= 1024px) {
+    .learn {
+        align-items: start;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 48px;
+
+        &-sidebar {
+            position: sticky;
+            top: 90px;
+            max-height: calc(100svh - 110px);
+            overflow-y: auto;
+        }
+    }
+}
