@@ -1,10 +1,12 @@
 import {
     BookOpen,
     Bot,
+    Box,
     Boxes,
     Cloud,
     Code,
     Database,
+    DatabaseZap,
     FolderKanban,
     GitFork,
     GraduationCap,
@@ -65,6 +67,7 @@ export const groups = [
             { label: "Hugging Face", href: "https://huggingface.co/", Icon: Smile },
             { label: "Higgsfield", href: "https://higgsfield.ai/", Icon: Workflow },
             { label: "Ollama", href: "https://ollama.com/", Icon: Bot },
+            { label: "Tripo3D", href: "https://www.tripo3d.ai/", Icon: Box },
         ],
     },
     {
@@ -75,6 +78,7 @@ export const groups = [
             { label: "Cloudflare", href: "https://www.cloudflare.com/", Icon: Cloud },
             { label: "Vercel", href: "https://vercel.com/", Icon: Triangle },
             { label: "Neon", href: "https://neon.com/", Icon: Database },
+            { label: "Supabase", href: "https://supabase.com/", Icon: DatabaseZap },
             { label: "Docker", href: "https://www.docker.com/", Icon: Ship },
             { label: "Kubernetes", href: "https://kubernetes.io/", Icon: Boxes },
             { label: "AWS", href: "https://aws.amazon.com/", Icon: Server },
