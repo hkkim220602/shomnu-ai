@@ -1,4 +1,4 @@
-import { Titanic } from "@/app/data-analysis/Titanic";
+import { Titanic } from "@/app/(site)/titanic/Titanic";
 
 export default function TitanicPage() {
     return <Titanic />;

@@ -144,7 +144,7 @@ app.openapi = openapi_with_titanic_example
 # ========================================
 
 # 프론트엔드 통신 허용 주소
-ALLOWED_ORIGINS = [
+FRONTEND_ORIGINS = [
     # 로컬 개발 환경
     "http://127.0.0.1:5173",
     "http://localhost:5173",
@@ -156,7 +156,7 @@ ALLOWED_ORIGINS = [
 # CORS 미들웨어 등록
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
+    allow_origins=FRONTEND_ORIGINS,
     allow_credentials=False,
     allow_methods=[
         "GET",
