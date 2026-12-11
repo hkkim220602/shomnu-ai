@@ -41,7 +41,6 @@ export const groups = [
             { label: "AI 쇼룸", href: "/#projects", Icon: Bot },
             { label: "에이전트", href: "/#assistant", Icon: Bot },
             { label: "활동기록", href: null, Icon: NotebookPen },
-            { label: "학습내용", href: "/learn", Icon: BookOpen },
             { label: "기술문답", href: null, Icon: ListChecks },
             { label: "프로젝트", href: "/#projects", Icon: FolderKanban },
             { label: "슬라이드", href: null, Icon: Presentation },
@@ -55,6 +54,11 @@ export const groups = [
             { label: "타이타닉", href: "/titanic", Icon: Ship },
             { label: "사주풀이", href: "/saju", Icon: Bot },
         ],
+    },
+    {
+        id: "learning",
+        label: "학습내용",
+        items: [{ label: "디자인 패턴", href: "/learn/design-patterns", Icon: BookOpen }],
     },
     {
         id: "ai",

@@ -1,4 +1,5 @@
 import type { LearnNote } from "@/app/learn/learn-types";
+import { designPatternsNote } from "@/app/learn/notes/design-patterns";
 import { monolithMsaNote } from "@/app/learn/notes/monolith-msa";
 import { nextjsAppRouterNote } from "@/app/learn/notes/nextjs-app-router";
 
@@ -7,7 +8,7 @@ import { nextjsAppRouterNote } from "@/app/learn/notes/nextjs-app-router";
  * - 새 노트는 notes 폴더에 tsx 파일로 작성한 뒤 여기에 추가한다.
  * - 첫 번째 노트가 /learn 기본 페이지로 열린다.
  */
-export const learnNotes: readonly LearnNote[] = [monolithMsaNote, nextjsAppRouterNote];
+export const learnNotes: readonly LearnNote[] = [monolithMsaNote, nextjsAppRouterNote, designPatternsNote];
 
 export function findLearnNote(slug: string) {
     return learnNotes.find((note) => note.slug === slug);

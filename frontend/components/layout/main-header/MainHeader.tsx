@@ -33,7 +33,6 @@ export function MainHeader() {
                             <Link className="main-header-brand" href="/">
                                 <Image src={dark ? logoDark : logo} alt="SHOMNU" sizes="148px" preload />
                             </Link>
-                            <span className="main-header-tagline">가상과 현실을 넘나드는 생활형 플랫폼</span>
                         </div>
                         <div className="main-header-right">
                             {email !== undefined ? (
