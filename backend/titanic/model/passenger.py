@@ -47,20 +47,6 @@ class Passenger:
             return 2
         return 3
 
-    def encode_age(self) -> int:
-        # 나이 모름 0, 유아기 1(0~12), 청소년기 2(13~18), 청년 3(19~39), 중년 4(40~64), 노년 5(65~)
-        if self._age is None:
-            return 0
-        if self._age < 13:
-            return 1
-        if self._age < 19:
-            return 2
-        if self._age < 40:
-            return 3
-        if self._age < 65:
-            return 4
-        return 5
-
     def encode_title(self) -> int:
         # Mr 1, Miss 2(Ms·Mlle 포함), Mrs 3(Mme 포함), Master 4,
         # 성직자 5(Rev), 의사·박사·군인 6(Dr·Col·Major·Capt), 귀족 7(Sir·Lady·the Countess·Don·Dona·Jonkheer)
@@ -86,3 +72,17 @@ class Passenger:
             "Jonkheer": 7,
         }
         return title_codes[title]
+
+    def encode_age(self) -> int:
+        # 나이 모름 0, 유아기 1(0~12), 청소년기 2(13~18), 청년 3(19~39), 중년 4(40~64), 노년 5(65~)
+        if self._age is None:
+            return 0
+        if self._age < 13:
+            return 1
+        if self._age < 19:
+            return 2
+        if self._age < 40:
+            return 3
+        if self._age < 65:
+            return 4
+        return 5
