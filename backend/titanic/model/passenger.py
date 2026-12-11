@@ -32,10 +32,15 @@ class Passenger:
         return {"male": 1, "female": 2}[self._gender]
 
     def encode_embarked(self) -> int:
+        # 승선항구 결측은 S로 판단
+        if self._embarked is None:
+            return 1
         return {"S": 1, "C": 2, "Q": 3}[self._embarked]
 
     def encode_fare(self) -> int:
-        # train.csv 운임의 3분위 경계값: 상 1, 중 2, 하 3
+        # train.csv 운임의 3분위 경계값: 상 1, 중 2, 하 3 (운임 결측은 하 3으로 판단)
+        if self._fare is None:
+            return 3
         if self._fare > 26.0:
             return 1
         if self._fare > 8.6625:
@@ -55,3 +60,29 @@ class Passenger:
         if self._age < 65:
             return 4
         return 5
+
+    def encode_title(self) -> int:
+        # Mr 1, Miss 2(Ms·Mlle 포함), Mrs 3(Mme 포함), Master 4,
+        # 성직자 5(Rev), 의사·박사·군인 6(Dr·Col·Major·Capt), 귀족 7(Sir·Lady·the Countess·Don·Dona·Jonkheer)
+        title = self._name.split(",")[1].split(".")[0].strip()
+        title_codes = {
+            "Mr": 1,
+            "Miss": 2,
+            "Ms": 2,
+            "Mlle": 2,
+            "Mrs": 3,
+            "Mme": 3,
+            "Master": 4,
+            "Rev": 5,
+            "Dr": 6,
+            "Col": 6,
+            "Major": 6,
+            "Capt": 6,
+            "Sir": 7,
+            "Lady": 7,
+            "the Countess": 7,
+            "Don": 7,
+            "Dona": 7,
+            "Jonkheer": 7,
+        }
+        return title_codes[title]
