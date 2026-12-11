@@ -9,7 +9,7 @@ import "@/styles/tailwind.css";
  * 페이지 메타데이터 설정
  */
 export const metadata: Metadata = {
-    title: "SHOMNU",
+    title: "SHOMNU | AI FRONTIER",
 
     // 파비콘: public/images/favicon
     icons: {

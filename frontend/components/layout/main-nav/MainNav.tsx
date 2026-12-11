@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { groups, shortcuts } from "@/features/data/main/main-nav";
 
@@ -76,6 +77,19 @@ export function MainNav({ email }: { email?: string }) {
                                 <ul className="nav-common-list-depth2">
                                     {items.map(({ label, href, Icon }) => {
                                         const external = href?.startsWith("https://");
+                                        const icon =
+                                            typeof Icon === "string" ? (
+                                                <Image
+                                                    className="nav-common-brand-icon"
+                                                    src={`/images/brands/${Icon}`}
+                                                    width={17}
+                                                    height={17}
+                                                    alt=""
+                                                    unoptimized
+                                                />
+                                            ) : (
+                                                <Icon aria-hidden="true" />
+                                            );
 
                                         return (
                                             <li key={label} className="nav-common-item-depth2">
@@ -87,12 +101,12 @@ export function MainNav({ email }: { email?: string }) {
                                                         rel={external ? "noopener noreferrer" : undefined}
                                                         onClick={() => setOpen(false)}
                                                     >
-                                                        <Icon aria-hidden="true" />
+                                                        {icon}
                                                         <span className="text">{label}</span>
                                                     </Link>
                                                 ) : (
                                                     <span className="nav-common-link-depth2" aria-disabled="true">
-                                                        <Icon aria-hidden="true" />
+                                                        {icon}
                                                         <span className="text">{label}</span>
                                                     </span>
                                                 )}
