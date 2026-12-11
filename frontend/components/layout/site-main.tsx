@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 
 // 현재 경로에 맞는 본문 랜드마크 속성 지정
 export function SiteMain({ children }: { children: ReactNode }) {
-    const isTitanicPage = usePathname() === "/titanic";
+    const pathname = usePathname();
+    const isTitanicPage = pathname === "/titanic" || pathname.startsWith("/titanic/");
 
     return (
         <main

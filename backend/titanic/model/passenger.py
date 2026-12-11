@@ -28,98 +28,30 @@ class Passenger:
         self._cabin = cabin
         self._embarked = embarked
 
-    @property
-    def passenger_id(self) -> int:
-        return self._passenger_id
+    def encode_gender(self) -> int:
+        return {"male": 1, "female": 2}[self._gender]
 
-    @passenger_id.setter
-    def passenger_id(self, value: int) -> None:
-        self._passenger_id = value
+    def encode_embarked(self) -> int:
+        return {"S": 1, "C": 2, "Q": 3}[self._embarked]
 
-    @property
-    def survived(self) -> int | None:
-        return self._survived
+    def encode_fare(self) -> int:
+        # train.csv 운임의 3분위 경계값: 상 1, 중 2, 하 3
+        if self._fare > 26.0:
+            return 1
+        if self._fare > 8.6625:
+            return 2
+        return 3
 
-    @survived.setter
-    def survived(self, value: int | None) -> None:
-        self._survived = value
-
-    @property
-    def pclass(self) -> int:
-        return self._pclass
-
-    @pclass.setter
-    def pclass(self, value: int) -> None:
-        self._pclass = value
-
-    @property
-    def name(self) -> str:
-        return self._name
-
-    @name.setter
-    def name(self, value: str) -> None:
-        self._name = value
-
-    @property
-    def gender(self) -> str:
-        return self._gender
-
-    @gender.setter
-    def gender(self, value: str) -> None:
-        self._gender = value
-
-    @property
-    def age(self) -> float | None:
-        return self._age
-
-    @age.setter
-    def age(self, value: float | None) -> None:
-        self._age = value
-
-    @property
-    def sib_sp(self) -> int:
-        return self._sib_sp
-
-    @sib_sp.setter
-    def sib_sp(self, value: int) -> None:
-        self._sib_sp = value
-
-    @property
-    def parch(self) -> int:
-        return self._parch
-
-    @parch.setter
-    def parch(self, value: int) -> None:
-        self._parch = value
-
-    @property
-    def ticket(self) -> str:
-        return self._ticket
-
-    @ticket.setter
-    def ticket(self, value: str) -> None:
-        self._ticket = value
-
-    @property
-    def fare(self) -> float | None:
-        return self._fare
-
-    @fare.setter
-    def fare(self, value: float | None) -> None:
-        self._fare = value
-
-    @property
-    def cabin(self) -> str | None:
-        return self._cabin
-
-    @cabin.setter
-    def cabin(self, value: str | None) -> None:
-        self._cabin = value
-
-    @property
-    def embarked(self) -> str | None:
-        return self._embarked
-
-    @embarked.setter
-    def embarked(self, value: str | None) -> None:
-        self._embarked = value
+    def encode_age(self) -> int:
+        # 나이 모름 0, 유아기 1(0~12), 청소년기 2(13~18), 청년 3(19~39), 중년 4(40~64), 노년 5(65~)
+        if self._age is None:
+            return 0
+        if self._age < 13:
+            return 1
+        if self._age < 19:
+            return 2
+        if self._age < 40:
+            return 3
+        if self._age < 65:
+            return 4
+        return 5

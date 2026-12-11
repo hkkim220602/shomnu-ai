@@ -3,6 +3,7 @@
 import { Ship } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import titanicHero from "@/public/images/background/titanic-hero.png";
 
 const steps = ["데이터 탐색", "전처리", "모델 학습", "생존 예측"];
@@ -139,15 +140,27 @@ export function Titanic() {
                         <dl className="titanic-stats-list">
                             <div>
                                 <dt>학습 데이터 승객 수</dt>
-                                <dd>{statistics.count.toLocaleString("ko-KR")}명</dd>
+                                <dd>
+                                    <Link className="titanic-stats-link" href="/titanic/train">
+                                        {statistics.count.toLocaleString("ko-KR")}명
+                                    </Link>
+                                </dd>
                             </div>
                             <div>
                                 <dt>테스트 데이터 승객 수</dt>
-                                <dd>{statistics.test_count.toLocaleString("ko-KR")}명</dd>
+                                <dd>
+                                    <Link className="titanic-stats-link" href="/titanic/test">
+                                        {statistics.test_count.toLocaleString("ko-KR")}명
+                                    </Link>
+                                </dd>
                             </div>
                             <div>
                                 <dt>학습 데이터 생존자 수</dt>
-                                <dd>{statistics.train_survivor_count.toLocaleString("ko-KR")}명</dd>
+                                <dd>
+                                    <Link className="titanic-stats-link" href="/titanic/survivors">
+                                        {statistics.train_survivor_count.toLocaleString("ko-KR")}명
+                                    </Link>
+                                </dd>
                             </div>
                             <div>
                                 <dt>학습 데이터 생존율</dt>
