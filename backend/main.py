@@ -126,7 +126,7 @@ default_openapi = app.openapi
 def openapi_with_titanic_example():
     schema = deepcopy(default_openapi())
     try:
-        example = get_titanic().model_dump()
+        example = get_titanic()
     except OSError:
         logger.warning("Unable to load the Titanic response example", exc_info=True)
         return schema

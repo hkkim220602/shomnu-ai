@@ -31,7 +31,7 @@ def _to_passenger(row: dict[str, str]) -> Passenger:
     )
 
 
-class TitanicSevice:
+class TitanicService:
     def get_passengers(self, dataset: PassengerDataset) -> list[Passenger]:
         model = TitanicModel()
         rows = model.extract_test_data() if dataset == "test" else model.extract_train_data()
@@ -74,4 +74,4 @@ class TitanicSevice:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    TitanicSevice().extract_train_data()
+    TitanicService().extract_train_data()
